@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inmuebles | Solicitudes</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.2.1/build/css/intlTelInput.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #020617;
+        --accent: #38bdf8;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --card: #0f172a;
+        --panel: #111827;
+        --glow: 0 16px 30px rgba(56, 189, 248, 0.25);
+      }
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        background:
+          radial-gradient(
+            circle at 15% 10%,
+            rgba(56, 189, 248, 0.18),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 85% 15%,
+            rgba(14, 165, 233, 0.18),
+            transparent 45%
+          ),
+          var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .hero {
+        padding: 60px 0 40px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 3vw, 3rem);
+        font-weight: 700;
+      }
+
+      .hero p {
+        color: var(--muted);
+        max-width: 720px;
+        margin: 12px auto 0;
+      }
+
+      .property-card {
+        background: var(--card);
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        overflow: hidden;
+        height: 100%;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        position: relative;
+      }
+
+      .property-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+      }
+
+      .property-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--glow);
+      }
+
+      .property-card:hover img {
+        transform: scale(1.05);
+      }
+
+      .price-tag {
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .select-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(2, 6, 23, 0.85);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        border-radius: 999px;
+        padding: 4px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .select-pill input {
+        margin: 0;
+      }
+
+      .form-card {
+        background: var(--panel);
+        border-radius: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        padding: 24px;
+      }
+
+      .form-label {
+        color: var(--muted);
+      }
+
+      .form-control {
+        background: #0b1220;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        color: var(--text);
+      }
+
+      .form-control:focus {
+        border-color: rgba(148, 163, 184, 0.5);
+        box-shadow: none;
+      }
+
+      .iti {
+        width: 100%;
+      }
+
+      .btn-accent {
+        background: linear-gradient(120deg, var(--accent), #0ea5e9);
+        color: #0b1120;
+        border: none;
+        font-weight: 600;
+      }
+
+      .success-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 23, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 1050;
+      }
+
+      .success-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .success-overlay h2 {
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero" data-aos="fade-down">
+      <div class="container">
+        <h1>Solicitudes de Inmuebles</h1>
+        <p>
+          Selecciona los codigos de inmuebles y envia tu solicitud sin mostrar
+          datos sensibles.
+        </p>
+      </div>
+    </header>
+
+    <main class="container pb-5">
+      <section class="mb-5">
+        <h2 class="fw-bold mb-4" data-aos="fade-up">Casas disponibles</h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+            <div class="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80"
+                alt="Casa moderna"
+              />
+              <label class="select-pill">
+                <input
+                  class="form-check-input inmueble-check"
+                  type="checkbox"
+                  value="C1"
+                />
+                <span class="small">C1</span>
+              </label>
+              <div class="p-3">
+                <div class="d-flex justify-content-between">
+                  <h5>Zona Pacajes Caluyo</h5>
+                  <span class="price-tag">Bs 120.000</span>
+                </div>
+                <p class="text-muted">
+                  4 habitaciones · 3 banos · patio amplio
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="50">
+            <div class="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=900&q=80"
+                alt="Casa familiar"
+              />
+              <label class="select-pill">
+                <input
+                  class="form-check-input inmueble-check"
+                  type="checkbox"
+                  value="C2"
+                />
+                <span class="small">C2</span>
+              </label>
+              <div class="p-3">
+                <div class="d-flex justify-content-between">
+                  <h5>Zona Miraflores</h5>
+                  <span class="price-tag">Bs 135.000</span>
+                </div>
+                <p class="text-muted">3 habitaciones · 2 banos · cochera</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="zoom-in"
+            data-aos-delay="100"
+          >
+            <div class="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=900&q=80"
+                alt="Casa minimal"
+              />
+              <label class="select-pill">
+                <input
+                  class="form-check-input inmueble-check"
+                  type="checkbox"
+                  value="C3"
+                />
+                <span class="small">C3</span>
+              </label>
+              <div class="p-3">
+                <div class="d-flex justify-content-between">
+                  <h5>Zona Sopocachi</h5>
+                  <span class="price-tag">Bs 110.000</span>
+                </div>
+                <p class="text-muted">2 habitaciones · 2 banos · terraza</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="zoom-in"
+            data-aos-delay="150"
+          >
+            <div class="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+                alt="Casa familiar plus"
+              />
+              <label class="select-pill">
+                <input
+                  class="form-check-input inmueble-check"
+                  type="checkbox"
+                  value="C4"
+                />
+                <span class="small">C4</span>
+              </label>
+              <div class="p-3">
+                <div class="d-flex justify-content-between">
+                  <h5>Zona Obrajes</h5>
+                  <span class="price-tag">Bs 160.000</span>
+                </div>
+                <p class="text-muted">5 habitaciones · 4 banos · jardin</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="zoom-in"
+            data-aos-delay="200"
+          >
+            <div class="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80"
+                alt="Casa premium"
+              />
+              <label class="select-pill">
+                <input
+                  class="form-check-input inmueble-check"
+                  type="checkbox"
+                  value="C5"
+                />
+                <span class="small">C5</span>
+              </label>
+              <div class="p-3">
+                <div class="d-flex justify-content-between">
+                  <h5>Zona Achumani</h5>
+                  <span class="price-tag">Bs 175.000</span>
+                </div>
+                <p class="text-muted">4 habitaciones · 3 banos · terraza</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="col-md-6 col-lg-4"
+            data-aos="zoom-in"
+            data-aos-delay="250"
+          >
+            <div class="property-card">
+              <img
+                src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80"
+                alt="Casa urbana"
+              />
+              <label class="select-pill">
+                <input
+                  class="form-check-input inmueble-check"
+                  type="checkbox"
+                  value="C6"
+                />
+                <span class="small">C6</span>
+              </label>
+              <div class="p-3">
+                <div class="d-flex justify-content-between">
+                  <h5>Zona Calacoto</h5>
+                  <span class="price-tag">Bs 140.000</span>
+                </div>
+                <p class="text-muted">3 habitaciones · 2 banos · balcon</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section data-aos="fade-up">
+        <div class="form-card">
+          <h3 class="fw-bold mb-3">Formulario de solicitud</h3>
+          <form id="solicitudForm">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  name="nombre"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Celular</label>
+                <input
+                  type="tel"
+                  name="celular"
+                  id="celular"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Correo</label>
+                <input
+                  type="email"
+                  name="correo"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Comprobante de pago</label>
+                <div class="d-flex flex-column gap-2">
+                  <a
+                    href="https://drive.google.com/file/d/127j7CEuICNiEBDrAarvosHeLrEl7qdYR/view?usp=drivesdk"
+                    target="_blank"
+                    rel="noreferrer"
+                    +
+                    class="text-decoration-none"
+                  >
+                    Ver QR de pago
+                  </a>
+                  <input
+                    type="file"
+                    name="comprobante"
+                    id="comprobante"
+                    class="form-control"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                  />
+                  <small class="text-muted">
+                    Sube tu comprobante (prueba) para generar el enlace en
+                    Drive.
+                  </small>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Codigos seleccionados</label>
+                <input
+                  type="text"
+                  id="codigosSeleccionados"
+                  class="form-control"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="d-grid mt-4">
+              <button type="submit" id="btnEnviar" class="btn btn-accent">
+                Enviar solicitud
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="success-overlay" id="successOverlay">
+      <div>
+        <h2>Se envio correctamente tu solicitud</h2>
+        <p class="text-muted">Seras atendido en 1 a 6 horas.</p>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.2.1/build/js/intlTelInput.min.js"></script>
+    <script>
+      const APPS_SCRIPT_URL =
+        "https://proud-breeze-46e9.josephlfamx.workers.dev/";
+
+      AOS.init({
+        duration: 900,
+        once: true,
+      });
+
+      const form = document.getElementById("solicitudForm");
+      const btnEnviar = document.getElementById("btnEnviar");
+      const celularInput = document.getElementById("celular");
+      const codigosSeleccionados = document.getElementById(
+        "codigosSeleccionados",
+      );
+      const comprobanteInput = document.getElementById("comprobante");
+      const successOverlay = document.getElementById("successOverlay");
+
+      const phoneInstance = window.intlTelInput(celularInput, {
+        initialCountry: "bo",
+        preferredCountries: ["bo", "ar", "pe", "cl", "br"],
+        separateDialCode: true,
+        utilsScript:
+          "https://cdn.jsdelivr.net/npm/intl-tel-input@25.2.1/build/js/utils.js",
+      });
+
+      const getDigits = (value) => value.replace(/\D/g, "");
+
+      const isValidBoliviaFallback = () => {
+        const digits = getDigits(celularInput.value);
+        return /^[67]\d{7}$/.test(digits);
+      };
+
+      const buildPhonePayload = () => {
+        const isBolivia = phoneInstance.getSelectedCountryData().iso2 === "bo";
+        if (isBolivia && isValidBoliviaFallback()) {
+          const digits = getDigits(celularInput.value);
+          return `+591${digits}`;
+        }
+        return phoneInstance.getNumber();
+      };
+
+      const normalizePhoneInput = () => {
+        const raw = celularInput.value.trim();
+        if (!raw) {
+          return;
+        }
+        if (raw.startsWith("+") || raw.startsWith("00")) {
+          phoneInstance.setNumber(raw);
+          if (window.intlTelInputUtils) {
+            celularInput.value = phoneInstance.getNumber(
+              window.intlTelInputUtils.numberFormat.NATIONAL,
+            );
+          }
+          return;
+        }
+        if (raw.startsWith("591") && raw.length > 8) {
+          celularInput.value = raw.slice(3);
+        }
+      };
+
+      celularInput.addEventListener("blur", normalizePhoneInput);
+
+      const updateSelectedCodes = () => {
+        const selected = Array.from(
+          document.querySelectorAll(".inmueble-check:checked"),
+        ).map((item) => item.value);
+        codigosSeleccionados.value = selected.join(", ");
+        return selected;
+      };
+
+      document.querySelectorAll(".inmueble-check").forEach((checkbox) => {
+        checkbox.addEventListener("change", updateSelectedCodes);
+      });
+
+      const fileToBase64 = (file) =>
+        new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+        });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const selected = updateSelectedCodes();
+        if (selected.length === 0) {
+          alert("Selecciona al menos un inmueble.");
+          return;
+        }
+
+        normalizePhoneInput();
+
+        if (!isValidBoliviaFallback()) {
+          alert("Ingresa un celular valido (8 digitos).");
+          return;
+        }
+
+        btnEnviar.disabled = true;
+        btnEnviar.innerHTML =
+          '<span class="spinner-border spinner-border-sm me-2"></span>Validando disponibilidad de horarios en el servidor...';
+
+        let fileBase64 = "";
+        let fileMeta = null;
+        if (comprobanteInput.files.length > 0) {
+          const file = comprobanteInput.files[0];
+          if (file.size > 5 * 1024 * 1024) {
+            alert("El comprobante supera 5MB.");
+            btnEnviar.disabled = false;
+            btnEnviar.textContent = "Enviar solicitud";
+            return;
+          }
+          fileBase64 = await fileToBase64(file);
+          fileMeta = {
+            name: file.name,
+            type: file.type,
+            size: file.size,
+          };
+        }
+
+        const payload = {
+          nombre: form.nombre.value.trim(),
+          celular: buildPhonePayload(),
+          correo: form.correo.value.trim(),
+          urlPago: "",
+          solicitud: selected.join(", "),
+          comprobante: fileBase64,
+          comprobanteMeta: fileMeta,
+        };
+
+        try {
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const result = await response.json();
+          if (!result.ok) {
+            throw new Error(result.message || "Error al enviar la solicitud.");
+          }
+
+          form.reset();
+          codigosSeleccionados.value = "";
+          document.querySelectorAll(".inmueble-check").forEach((checkbox) => {
+            checkbox.checked = false;
+          });
+          successOverlay.classList.add("active");
+          setTimeout(() => {
+            successOverlay.classList.remove("active");
+          }, 2200);
+        } catch (error) {
+          console.error(error);
+          alert("No se pudo enviar. Intenta de nuevo.");
+        } finally {
+          btnEnviar.disabled = false;
+          btnEnviar.textContent = "Enviar solicitud";
+        }
+      });
+    </script>
+  </body>
+</html>
