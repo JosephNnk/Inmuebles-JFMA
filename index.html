@@ -93,6 +93,10 @@
         transform: scale(1.05);
       }
 
+      .property-card .text-muted {
+        color: rgba(226, 232, 240, 0.75) !important;
+      }
+
       .price-tag {
         font-weight: 600;
         color: var(--accent);
@@ -122,8 +126,22 @@
         padding: 24px;
       }
 
+      .form-card .text-muted {
+        color: rgba(226, 232, 240, 0.78) !important;
+      }
+
       .form-label {
         color: var(--muted);
+      }
+
+      .email-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .email-link:hover {
+        text-decoration: underline;
       }
 
       .form-control {
@@ -146,6 +164,10 @@
         color: #0b1120;
         border: none;
         font-weight: 600;
+      }
+
+      .file-display {
+        cursor: pointer;
       }
 
       .success-overlay {
@@ -178,7 +200,7 @@
   <body>
     <header class="hero" data-aos="fade-down">
       <div class="container">
-        <h1>Solicitudes de Inmuebles</h1>
+        <h1>Comercial inmoviliaria JFMA</h1>
         <p>
           Selecciona los codigos de inmuebles y envia tu solicitud sin mostrar
           datos sensibles.
@@ -193,7 +215,7 @@
           <div class="col-md-6 col-lg-4" data-aos="zoom-in">
             <div class="property-card">
               <img
-                src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80"
+                src="https://cdn4.fincaraiz.com.co/repo/img/th.outside384x275.8d2491fe2f8a29e48874043fa6c78c72dfe4736e.jpg"
                 alt="Casa moderna"
               />
               <label class="select-pill">
@@ -206,12 +228,10 @@
               </label>
               <div class="p-3">
                 <div class="d-flex justify-content-between">
-                  <h5>Zona Pacajes Caluyo</h5>
-                  <span class="price-tag">Bs 120.000</span>
+                  <h5>Casa en Umamanta, La Paz</h5>
+                  <span class="price-tag">U$S 300.000</span>
                 </div>
-                <p class="text-muted">
-                  4 habitaciones · 3 banos · patio amplio
-                </p>
+                <p class="text-muted">4 Dorms. · 3 Banos · 454 m2</p>
               </div>
             </div>
           </div>
@@ -219,7 +239,7 @@
           <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="50">
             <div class="property-card">
               <img
-                src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=900&q=80"
+                src="https://cdn4.fincaraiz.com.co/repo/img/th.outside384x275.39c3ce1abbf670f66422473fba26784da0a24ed4.jpeg"
                 alt="Casa familiar"
               />
               <label class="select-pill">
@@ -232,10 +252,10 @@
               </label>
               <div class="p-3">
                 <div class="d-flex justify-content-between">
-                  <h5>Zona Miraflores</h5>
-                  <span class="price-tag">Bs 135.000</span>
+                  <h5>Casa en Achumani, La Paz</h5>
+                  <span class="price-tag">U$S 230.000</span>
                 </div>
-                <p class="text-muted">3 habitaciones · 2 banos · cochera</p>
+                <p class="text-muted">4 Dorms. · 3 Banos · 34740 m2</p>
               </div>
             </div>
           </div>
@@ -247,7 +267,7 @@
           >
             <div class="property-card">
               <img
-                src="https://images.unsplash.com/photo-1502005097973-6a7082348e28?auto=format&fit=crop&w=900&q=80"
+                src="https://cdn4.fincaraiz.com.co/repo/img/th.outside384x275.d214a3f89b2cfb301f431219a92b854462509503.jpg"
                 alt="Casa minimal"
               />
               <label class="select-pill">
@@ -260,10 +280,10 @@
               </label>
               <div class="p-3">
                 <div class="d-flex justify-content-between">
-                  <h5>Zona Sopocachi</h5>
-                  <span class="price-tag">Bs 110.000</span>
+                  <h5>Casa en Achumani, La Paz</h5>
+                  <span class="price-tag">U$S 850.000</span>
                 </div>
-                <p class="text-muted">2 habitaciones · 2 banos · terraza</p>
+                <p class="text-muted">4 Dorms. · 3 Banos · 497 m2</p>
               </div>
             </div>
           </div>
@@ -275,7 +295,7 @@
           >
             <div class="property-card">
               <img
-                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+                src="https://cdn4.fincaraiz.com.co/repo/img/th.outside384x275.b7c4ea012650c623344a97ac4fb907edc7a23758.jpg"
                 alt="Casa familiar plus"
               />
               <label class="select-pill">
@@ -288,10 +308,10 @@
               </label>
               <div class="p-3">
                 <div class="d-flex justify-content-between">
-                  <h5>Zona Obrajes</h5>
-                  <span class="price-tag">Bs 160.000</span>
+                  <h5>Casa en Achumani, La Paz</h5>
+                  <span class="price-tag">U$S 480.000</span>
                 </div>
-                <p class="text-muted">5 habitaciones · 4 banos · jardin</p>
+                <p class="text-muted">4 Dorms. · 3 Banos · 386 m2</p>
               </div>
             </div>
           </div>
@@ -303,7 +323,7 @@
           >
             <div class="property-card">
               <img
-                src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80"
+                src="https://cdn4.fincaraiz.com.co/repo/img/th.outside384x275.80d3b506c70d16b2a9a834159bf6709e4516c261.jpg"
                 alt="Casa premium"
               />
               <label class="select-pill">
@@ -316,10 +336,10 @@
               </label>
               <div class="p-3">
                 <div class="d-flex justify-content-between">
-                  <h5>Zona Achumani</h5>
-                  <span class="price-tag">Bs 175.000</span>
+                  <h5>Casa en Mallasilla, La Paz</h5>
+                  <span class="price-tag">U$S 333.000</span>
                 </div>
-                <p class="text-muted">4 habitaciones · 3 banos · terraza</p>
+                <p class="text-muted">5 Dorms. · 3 Banos · 436 m2</p>
               </div>
             </div>
           </div>
@@ -331,7 +351,7 @@
           >
             <div class="property-card">
               <img
-                src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80"
+                src="https://cdn4.fincaraiz.com.co/repo/img/th.outside384x275.85c698e3bc967da369d8f662a95ad38d4e7e536b.jpeg"
                 alt="Casa urbana"
               />
               <label class="select-pill">
@@ -344,10 +364,10 @@
               </label>
               <div class="p-3">
                 <div class="d-flex justify-content-between">
-                  <h5>Zona Calacoto</h5>
-                  <span class="price-tag">Bs 140.000</span>
+                  <h5>Casa en Achumani, La Paz</h5>
+                  <span class="price-tag">U$S 395.000</span>
                 </div>
-                <p class="text-muted">3 habitaciones · 2 banos · balcon</p>
+                <p class="text-muted">3 Dorms. · 3 Banos · 380 m2</p>
               </div>
             </div>
           </div>
@@ -390,20 +410,40 @@
               <div class="col-md-6">
                 <label class="form-label">Comprobante de pago</label>
                 <div class="d-flex flex-column gap-2">
-                  <a
-                    href="https://drive.google.com/file/d/127j7CEuICNiEBDrAarvosHeLrEl7qdYR/view?usp=drivesdk"
-                    target="_blank"
-                    rel="noreferrer"
-                    +
-                    class="text-decoration-none"
-                  >
-                    Ver QR de pago
-                  </a>
+                  <p class="text-muted mb-1">
+                    Se debe pagar
+                    <span id="montoPago">0</span>
+                    bolivianos por los datos a este qr:
+                    <a
+                      href="https://drive.google.com/file/d/127j7CEuICNiEBDrAarvosHeLrEl7qdYR/view?usp=drivesdk"
+                      target="_blank"
+                      rel="noreferrer"
+                      class="text-decoration-none"
+                    >
+                      Ver QR de pago
+                    </a>
+                  </p>
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      id="comprobanteDisplay"
+                      class="form-control file-display"
+                      value="Envie aqui su voucher de pago"
+                      readonly
+                    />
+                    <button
+                      class="btn btn-outline-light"
+                      type="button"
+                      id="comprobanteTrigger"
+                    >
+                      Seleccionar archivo
+                    </button>
+                  </div>
                   <input
                     type="file"
                     name="comprobante"
                     id="comprobante"
-                    class="form-control"
+                    class="visually-hidden"
                     accept=".pdf,.jpg,.jpeg,.png"
                   />
                   <small class="text-muted">
@@ -427,6 +467,13 @@
                 Enviar solicitud
               </button>
             </div>
+            <p id="postSubmitNote" class="text-muted mt-3 d-none">
+              Si aun no le llego los datos de las casas o tubo algun problema
+              escriba a este correo:
+              <a class="email-link" href="mailto:josephlfamx@gmail.com">
+                josephlfamx@gmail.com
+              </a>
+            </p>
           </form>
         </div>
       </section>
@@ -434,8 +481,11 @@
 
     <div class="success-overlay" id="successOverlay">
       <div>
-        <h2>Se envio correctamente tu solicitud</h2>
-        <p class="text-muted">Seras atendido en 1 a 6 horas.</p>
+        <h2>Se a enviado su solicitud</h2>
+        <p class="text-muted">
+          Se le mandaran los datos de las casas por whatsapp en un tiempo
+          estimado de 1 a 4 horas.
+        </p>
       </div>
     </div>
 
@@ -458,6 +508,10 @@
         "codigosSeleccionados",
       );
       const comprobanteInput = document.getElementById("comprobante");
+      const comprobanteTrigger = document.getElementById("comprobanteTrigger");
+      const comprobanteDisplay = document.getElementById("comprobanteDisplay");
+      const montoPago = document.getElementById("montoPago");
+      const postSubmitNote = document.getElementById("postSubmitNote");
       const successOverlay = document.getElementById("successOverlay");
 
       const phoneInstance = window.intlTelInput(celularInput, {
@@ -510,11 +564,32 @@
           document.querySelectorAll(".inmueble-check:checked"),
         ).map((item) => item.value);
         codigosSeleccionados.value = selected.join(", ");
+        montoPago.textContent = selected.length * 5;
         return selected;
       };
 
       document.querySelectorAll(".inmueble-check").forEach((checkbox) => {
         checkbox.addEventListener("change", updateSelectedCodes);
+      });
+
+      const resetComprobanteDisplay = () => {
+        comprobanteDisplay.value = "Envie aqui su voucher de pago";
+      };
+
+      comprobanteTrigger.addEventListener("click", () => {
+        comprobanteInput.click();
+      });
+
+      comprobanteDisplay.addEventListener("click", () => {
+        comprobanteInput.click();
+      });
+
+      comprobanteInput.addEventListener("change", () => {
+        if (comprobanteInput.files.length > 0) {
+          comprobanteDisplay.value = comprobanteInput.files[0].name;
+        } else {
+          resetComprobanteDisplay();
+        }
       });
 
       const fileToBase64 = (file) =>
@@ -592,10 +667,13 @@
           document.querySelectorAll(".inmueble-check").forEach((checkbox) => {
             checkbox.checked = false;
           });
+          resetComprobanteDisplay();
+          montoPago.textContent = "0";
           successOverlay.classList.add("active");
           setTimeout(() => {
             successOverlay.classList.remove("active");
-          }, 2200);
+          }, 10000);
+          postSubmitNote.classList.remove("d-none");
         } catch (error) {
           console.error(error);
           alert("No se pudo enviar. Intenta de nuevo.");
